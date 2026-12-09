@@ -22,3 +22,4 @@ export interface SiteConfig {
 }
 
 export * from "./booking";
+export * from "./schedule";

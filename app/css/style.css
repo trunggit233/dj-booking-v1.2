@@ -7,8 +7,26 @@
 /* 1. Khai báo biến theme và font */
 @theme {
   --font-inter: Inter, sans-serif;
-  --color-page: #F5F5F7;
-  --color-dark: #1D1D1F;
+
+  /* ============================================================
+     BẢNG MÀU CHỦ ĐẠO — nền chủ đạo: #090D16 (xanh đen / navy)
+     ============================================================ */
+
+  /* Nền (surfaces) */
+  --color-page: #090d16;            /* nền chính toàn trang */
+  --color-surface: #0f172a;         /* nền thẻ / panel */
+  --color-surface-raised: #1e293b;  /* nền nổi / hover */
+  --color-line: #26334d;            /* đường viền */
+
+  /* Chữ (text) */
+  --color-ink: #eef2f9;             /* chữ chính */
+  --color-ink-muted: #9ca8bd;       /* chữ phụ */
+  --color-ink-faint: #64748b;       /* chữ mờ / placeholder */
+
+  /* Màu nhấn (accent) */
+  --color-accent: #38bdf8;          /* xanh sky — điểm nhấn */
+  --color-accent-strong: #0ea5e9;   /* hover của accent */
+  --color-accent-ink: #04121f;      /* chữ trên nền accent (tối) */
 
   /* Các hoạt ảnh custom */
   --animate-breath: breath 8s ease-in-out infinite both;
@@ -84,6 +102,13 @@
     --header-height: 4rem;
   }
 
+  /* Native form controls (select, date) hiển thị ở chế độ tối */
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+
   section[id] {
     scroll-margin-top: calc(var(--header-height) + 0.5rem);
   }
@@ -127,7 +152,7 @@
 .form-input,
 .form-textarea,
 .form-select {
-  @apply border border-gray-200 bg-white text-sm py-2.5 px-4 rounded-lg shadow-xs focus:border-blue-500 focus:ring-0;
+  @apply border border-line bg-surface text-ink text-sm py-2.5 px-4 rounded-lg shadow-xs placeholder:text-ink-faint focus:border-accent focus:ring-0;
 }
 
 /* Hide scrollbar for Chrome, Safari, Edge, Firefox */

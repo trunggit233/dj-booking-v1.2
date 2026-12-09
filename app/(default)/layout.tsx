@@ -23,7 +23,7 @@ export default function DefaultLayout({
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#1D1D1F]">
+    <div className="flex min-h-screen flex-col bg-page text-ink">
       <Header />
       <main className="grow">{children}</main>
       <Footer />
