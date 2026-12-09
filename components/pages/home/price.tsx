@@ -7,7 +7,7 @@ const services = [
   {
     id: "smoke",
     title: "Súng khói LED",
-    price: "500.000đ",
+    price: "Từ 500.000đ",
     unit: "/buổi",
     desc: "Khói dày, đẹp và an toàn — tạo hiệu ứng sân khấu bùng nổ cho mọi sự kiện.",
     image: "/images/phunkhoi.png",
@@ -17,12 +17,11 @@ const services = [
     check: "text-cyan-400",
     cta: "bg-cyan-500 text-white hover:bg-cyan-400",
     features: [
-      "01 máy súng khói LED công suất cao",
-      "Khói dày, đẹp, đổi màu LED",
-      "Điều khiển từ xa, an toàn cho sự kiện",
+      "Súng khói",
+      "Dây nguồn 5m",
+      "Kèm 2 lít dầu khói",
     ],
     policies: [
-      "Giao nhận tận nơi miễn phí trong nội thành.",
       "Hướng dẫn sử dụng chi tiết trước sự kiện.",
       "Đặt cọc 30% để giữ lịch, hoàn cọc nếu hủy trước 48 giờ.",
     ],
@@ -30,7 +29,7 @@ const services = [
   {
     id: "dj",
     title: "Bàn DJ XDJ-RX2",
-    price: "800.000đ",
+    price: "Từ 800.000đ",
     unit: "/buổi",
     desc: "Bàn DJ Pioneer chính hãng, âm thanh chuẩn club — sẵn sàng cho mọi đêm nhạc.",
     image: "/images/bandj.png",
@@ -40,12 +39,11 @@ const services = [
     check: "text-pink-400",
     cta: "bg-pink-500 text-white hover:bg-pink-400",
     features: [
-      "01 bàn DJ Pioneer XDJ-RX2 chính hãng",
-      "Hỗ trợ kết nối USB, rekordbox",
-      "Loa & mixer đi kèm, âm thanh chuẩn club",
+      "Bàn XDJ RX2",
+      "Dây nguồn",
+      "Dây âm thanh 10m",
     ],
     policies: [
-      "Giao nhận tận nơi miễn phí trong nội thành.",
       "Hướng dẫn sử dụng chi tiết trước sự kiện.",
       "Đặt cọc 30% để giữ lịch, hoàn cọc nếu hủy trước 48 giờ.",
     ],
@@ -144,42 +142,6 @@ export default function PriceSection() {
               </article>
             );
           })}
-        </div>
-
-        <div className="mt-6 rounded-2xl bg-gradient-to-r from-cyan-500 to-pink-500 p-[1.5px]">
-          <div className="flex flex-col gap-6 rounded-2xl bg-surface p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-pink-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cyan-300">
-                <Flame className="h-3.5 w-3.5" />
-                Combo hot
-              </span>
-              <h3 className="mt-3 text-2xl font-bold text-ink">
-                Thuê Trọn Bộ: Bàn DJ XDJ-RX2 + Súng Khói LED
-              </h3>
-              <p className="mt-2 max-w-xl text-sm text-ink-muted">
-                Tiết kiệm hơn khi thuê lẻ, đủ thiết bị cho một đêm nhạc hoàn chỉnh — giao tận nơi, hỗ trợ kỹ thuật trọn gói.
-              </p>
-            </div>
-
-            <div className="flex flex-col items-start gap-3 lg:items-end">
-              <div className="flex items-baseline gap-3">
-                <span className="text-sm text-ink-faint line-through">1.300.000đ</span>
-                <span className="text-3xl font-bold text-ink">1.100.000đ</span>
-              </div>
-              <p className="text-xs font-medium text-emerald-300">Tiết kiệm 200.000đ</p>
-              <button
-                type="button"
-                onClick={() =>
-                  window.dispatchEvent(
-                    new CustomEvent("booking:prefill", { detail: { service: "combo" } })
-                  )
-                }
-                className="rounded-xl bg-gradient-to-r from-cyan-500 to-pink-500 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
-              >
-                Đặt gói Combo ngay
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
