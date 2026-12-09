@@ -7,4 +7,5 @@ export const siteConfig: SiteConfig = {
   phone: process.env.NEXT_PUBLIC_HOTLINE || "0978438191",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact.sample@gmail.com",
   address: process.env.NEXT_PUBLIC_ADDRESS || "Hà Nội, Việt Nam",
+  facebook: process.env.NEXT_PUBLIC_FACEBOOK || "https://www.facebook.com/DJ.Tuzen",
 };

@@ -19,6 +19,7 @@ export interface SiteConfig {
   phone: string;
   email: string;
   address: string;
+  facebook: string;
 }
 
 export * from "./booking";

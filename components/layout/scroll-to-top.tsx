@@ -30,7 +30,7 @@ export default function ScrollToTop() {
     <button
       onClick={scrollToTop}
       aria-label="Cuộn lên đầu trang"
-      className={`fixed bottom-36 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink shadow-lg transition-all duration-300 hover:scale-110 hover:bg-accent hover:text-accent-ink active:scale-95 ${
+      className={`fixed bottom-52 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink shadow-lg transition-all duration-300 hover:scale-110 hover:bg-accent hover:text-accent-ink active:scale-95 ${
         isVisible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"

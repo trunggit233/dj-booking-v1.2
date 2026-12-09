@@ -40,14 +40,7 @@ export default function Footer() {
               })}
             </ul>
           </div>
-          <div>
-            <h4 className="font-semibold text-sm">Liên hệ</h4>
-            <ul className="mt-4 space-y-2 text-sm text-ink-muted">
-              <li>Hotline: {siteConfig.phone}</li>
-              <li>Email: {siteConfig.email}</li>
-              <li>Địa chỉ: {siteConfig.address}</li>
-            </ul>
-          </div>
+          
         </div>
         <div className="mt-8 border-t border-line pt-8 text-center text-xs text-ink-faint">
           © {new Date().getFullYear()} {siteConfig.name}. Tất cả các quyền được bảo lưu.

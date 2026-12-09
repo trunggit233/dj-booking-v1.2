@@ -22,6 +22,16 @@ export default function FloatingContact() {
       >
         <img src="/images/zalo.png" alt="Zalo" className="h-7 w-7 object-contain" />
       </a>
+
+      <a
+        href={siteConfig.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-white shadow-lg transition hover:scale-110"
+        aria-label="Theo dõi Facebook"
+      >
+        <img src="/images/facebook.svg" alt="Facebook" className="h-6 w-6 object-contain" />
+      </a>
     </div>
   );
 }
