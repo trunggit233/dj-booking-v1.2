@@ -1,4 +1,4 @@
-import HeroSection from "@/components/pages/home/hero-section";
+import HeroSection from "@/components/pages/home/HeroSection";
 import SocialProofBar from "@/components/pages/home/SocialProofBar";
 import VideoHighlight from "@/components/pages/home/VideoHighlight";
 import Schedule from "@/components/pages/home/Schedule";

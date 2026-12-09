@@ -8,13 +8,22 @@ const inter = Inter({
   display: "swap",
 });
 
+function getMetadataBase(): URL {
+  try {
+    return new URL(siteConfig.url);
+  } catch {
+    // Tránh crash toàn bộ site khi NEXT_PUBLIC_SITE_URL bị cấu hình sai
+    return new URL("https://example.com");
+  }
+}
+
 export const metadata = {
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: getMetadataBase(),
 };
 
 export default function RootLayout({

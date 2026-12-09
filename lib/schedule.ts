@@ -1,5 +1,4 @@
 import { ScheduleCategory, ScheduleEvent } from "@/types";
-import { mockEvents } from "./mock-events";
 
 export const CATEGORY_META: Record<
   ScheduleCategory,
@@ -134,17 +133,27 @@ function mapRowsToEvents(rows: string[][]): ScheduleEvent[] {
 export async function getScheduleEvents(): Promise<ScheduleEvent[]> {
   const raw = process.env.GOOGLE_SHEET_URL;
   const id = raw ? extractSheetId(raw) : null;
-  if (!id) return mockEvents;
+  if (!id) {
+    console.warn("[SCHEDULE] Chưa cấu hình GOOGLE_SHEET_URL — hiển thị lịch trống.");
+    return [];
+  }
 
   const url = `https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=0`;
 
   try {
     const res = await fetch(url, { next: { revalidate: 300 } }); // cache 5 phút
-    if (!res.ok) return mockEvents;
+    if (!res.ok) {
+      console.warn(`[SCHEDULE] Không đọc được Google Sheet (HTTP ${res.status}).`);
+      return [];
+    }
     const csv = (await res.text()).replace(/^\uFEFF/, "");
     const events = mapRowsToEvents(parseCSV(csv));
-    return events.length > 0 ? events : mockEvents;
-  } catch {
-    return mockEvents;
+    if (events.length === 0) {
+      console.warn("[SCHEDULE] Google Sheet không có dữ liệu hoặc thiếu cột `date` / `event_type`.");
+    }
+    return events;
+  } catch (error) {
+    console.error("[SCHEDULE ERROR]:", error);
+    return [];
   }
 }

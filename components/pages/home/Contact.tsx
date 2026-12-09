@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Calendar, Check, Gift, Loader2, Send } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import type { BookingResponse } from "@/types";
 
 type ServiceKey = "booking" | "smoke" | "dj";
 
@@ -45,6 +46,9 @@ export default function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [gotcha, setGotcha] = useState("");
+  const [bookingId, setBookingId] = useState("");
+  const [formError, setFormError] = useState("");
   const sectionRef = useRef<HTMLElement>(null);
 
   const smokeFree = booking;
@@ -132,16 +136,55 @@ export default function ContactSection() {
     setDj(false);
     setErrors({});
     setSubmitted(false);
+    setGotcha("");
+    setBookingId("");
+    setFormError("");
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validate()) return;
+
     setIsSubmitting(true);
-    // TODO: nối API /api/booking hoặc gửi Telegram/Sheet nếu cần
-    await new Promise((r) => setTimeout(r, 800));
-    setIsSubmitting(false);
-    setSubmitted(true);
+    setFormError("");
+
+    try {
+      const res = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: phone.trim(),
+          email: "",
+          service: selectedServices.join(", "),
+          date,
+          timeSlot: session,
+          notes: notes.trim(),
+          _gotcha: gotcha,
+        }),
+      });
+
+      const data = (await res.json()) as BookingResponse;
+
+      if (res.ok && data.success) {
+        setBookingId(data.bookingId ?? "");
+        setSubmitted(true);
+        return;
+      }
+
+      // Map lỗi trả về từ server vào đúng field của form
+      const mapped: Record<string, string> = {};
+      if (data.errors?.name) mapped.name = data.errors.name;
+      if (data.errors?.phone) mapped.phone = data.errors.phone;
+      if (data.errors?.date) mapped.date = data.errors.date;
+      if (data.errors?.service) mapped.services = data.errors.service;
+      setErrors(mapped);
+      setFormError(data.message || "Có lỗi xảy ra, vui lòng thử lại.");
+    } catch {
+      setFormError("Không thể kết nối máy chủ. Vui lòng thử lại sau vài phút.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleZalo = async () => {
@@ -167,6 +210,11 @@ export default function ContactSection() {
             <p className="mt-2 text-sm text-ink-muted">
               DJ TUZEN sẽ liên hệ xác nhận với bạn trong thời gian sớm nhất.
             </p>
+            {bookingId && (
+              <p className="mt-2 text-xs text-ink-faint">
+                Mã yêu cầu: <span className="font-semibold text-ink">{bookingId}</span>
+              </p>
+            )}
 
             <div className="mx-auto mt-6 max-w-md rounded-xl border border-line bg-surface p-4 text-left text-sm text-ink-muted">
               <p className="font-semibold text-ink">{name}</p>
@@ -210,7 +258,6 @@ export default function ContactSection() {
     <section ref={sectionRef} id="contact" className="py-16 sm:py-20">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">Đặt lịch</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             Đặt lịch giữ chỗ ngay
           </h2>
@@ -283,6 +330,17 @@ export default function ContactSection() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Honeypot chống spam — bot sẽ điền, người thật không thấy */}
+            <input
+              type="text"
+              name="_gotcha"
+              value={gotcha}
+              onChange={(e) => setGotcha(e.target.value)}
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="text-xs font-semibold text-ink-muted">Họ và tên *</label>
@@ -351,6 +409,12 @@ export default function ContactSection() {
             </div>
 
             {errors.services && <p className="text-xs text-red-400">{errors.services}</p>}
+
+            {formError && (
+              <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                {formError}
+              </p>
+            )}
 
             <button
               type="submit"

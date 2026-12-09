@@ -139,7 +139,7 @@ async function sendTelegramNotification(bookingId: string, data: BookingFormData
 ━━━━━━━━━━━━━━━━━━`;
 
   try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -148,6 +148,12 @@ async function sendTelegramNotification(bookingId: string, data: BookingFormData
         parse_mode: "Markdown",
       }),
     });
+    const resText = await res.text();
+    if (!res.ok) {
+      console.error(`[TELEGRAM ERROR] HTTP ${res.status}: ${resText}`);
+    } else {
+      console.log(`[TELEGRAM OK] Đã gửi thông báo cho mã ${bookingId}`);
+    }
   } catch (error) {
     console.error("[TELEGRAM SEND ERROR]:", error);
   }
@@ -155,10 +161,13 @@ async function sendTelegramNotification(bookingId: string, data: BookingFormData
 
 async function sendGoogleSheetNotification(bookingId: string, data: BookingFormData) {
   const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
-  if (!webhookUrl) return;
+  if (!webhookUrl) {
+    console.warn("[GOOGLE SHEET] Chưa cấu hình GOOGLE_SHEET_WEBHOOK_URL — bỏ qua ghi sheet.");
+    return;
+  }
 
   try {
-    await fetch(webhookUrl, {
+    const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -167,6 +176,13 @@ async function sendGoogleSheetNotification(bookingId: string, data: BookingFormD
         createdAt: new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }),
       }),
     });
+
+    const resText = await res.text();
+    if (!res.ok) {
+      console.error(`[GOOGLE SHEET ERROR] HTTP ${res.status}: ${resText}`);
+      return;
+    }
+    console.log(`[GOOGLE SHEET OK] HTTP ${res.status}: ${resText}`);
   } catch (error) {
     console.error("[GOOGLE SHEET ERROR]:", error);
   }
@@ -247,7 +263,7 @@ export async function POST(request: Request) {
 
     const response: BookingResponse = {
       success: true,
-      message: "Đặt lịch tư vấn thành công! Chuyên viên ZmartWeb sẽ liên hệ với bạn theo đúng khung giờ đã chọn.",
+      message: "Đặt lịch tư vấn thành công! DJ TUZEN sẽ liên hệ với bạn theo đúng khung giờ đã chọn.",
       bookingId,
     };
 
