@@ -4,31 +4,22 @@
   strategy: base;
 }
 
-/* 1. Khai báo biến theme và font */
 @theme {
   --font-inter: Inter, sans-serif;
 
-  /* ============================================================
-     BẢNG MÀU CHỦ ĐẠO — nền chủ đạo: #090D16 (xanh đen / navy)
-     ============================================================ */
+  --color-page: #090d16;
+  --color-surface: #0f172a;
+  --color-surface-raised: #1e293b;
+  --color-line: #26334d;
 
-  /* Nền (surfaces) */
-  --color-page: #090d16;            /* nền chính toàn trang */
-  --color-surface: #0f172a;         /* nền thẻ / panel */
-  --color-surface-raised: #1e293b;  /* nền nổi / hover */
-  --color-line: #26334d;            /* đường viền */
+  --color-ink: #eef2f9;
+  --color-ink-muted: #9ca8bd;
+  --color-ink-faint: #64748b;
 
-  /* Chữ (text) */
-  --color-ink: #eef2f9;             /* chữ chính */
-  --color-ink-muted: #9ca8bd;       /* chữ phụ */
-  --color-ink-faint: #64748b;       /* chữ mờ / placeholder */
+  --color-accent: #38bdf8;
+  --color-accent-strong: #0ea5e9;
+  --color-accent-ink: #04121f;
 
-  /* Màu nhấn (accent) */
-  --color-accent: #38bdf8;          /* xanh sky — điểm nhấn */
-  --color-accent-strong: #0ea5e9;   /* hover của accent */
-  --color-accent-ink: #04121f;      /* chữ trên nền accent (tối) */
-
-  /* Các hoạt ảnh custom */
   --animate-breath: breath 8s ease-in-out infinite both;
   --animate-float: float 4s ease-in-out infinite both;
   --animate-marquee-left: marquee-left 35s linear infinite;
@@ -71,18 +62,11 @@
   }
 }
 
-/* Pause marquee animation on hover */
 .pause-on-hover:hover,
 .group:hover .group-pause {
   animation-play-state: paused;
 }
 
-/* ============================================================
-   4. SMOOTH SCROLL & SCROLL REVEAL
-   ============================================================ */
-
-/* 4.1 Tôn trọng cài đặt hệ điều hành: nếu người dùng bật
-   "giảm chuyển động" thì tắt hết animation/transition. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -94,15 +78,11 @@
   }
 }
 
-/* 4.2 Header đang sticky (cao ~64px). Khi bấm anchor #service,
-   browser cuộn tới sát mép trên => tiêu đề bị header che mất.
-   scroll-margin-top "đẩy" điểm dừng xuống dưới header. */
 @layer base {
   :root {
     --header-height: 4rem;
   }
 
-  /* Native form controls (select, date) hiển thị ở chế độ tối */
   input,
   select,
   textarea {
@@ -114,9 +94,6 @@
   }
 }
 
-/* 4.3 Trạng thái "ẩn" ban đầu của phần tử chờ reveal.
-   Chỉ dùng khi JS đã bật (html.js-reveal) -> tránh trường hợp
-   JS lỗi/không chạy mà nội dung bị ẩn vĩnh viễn. */
 .js-reveal [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 28px, 0);
@@ -127,14 +104,12 @@
   will-change: opacity, transform;
 }
 
-/* 4.4 Trạng thái "hiện" khi phần tử vào viewport */
 .js-reveal [data-reveal].is-revealed {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   will-change: auto;
 }
 
-/* 2. Các class tiện ích tái sử dụng: Buttons */
 .btn,
 .btn-sm {
   @apply inline-flex items-center justify-center rounded-lg text-sm font-medium whitespace-nowrap transition-all;
@@ -148,14 +123,12 @@
   @apply px-3 py-[6px] shadow-xs;
 }
 
-/* 3. Style cơ bản cho Form Inputs */
 .form-input,
 .form-textarea,
 .form-select {
   @apply border border-line bg-surface text-ink text-sm py-2.5 px-4 rounded-lg shadow-xs placeholder:text-ink-faint focus:border-accent focus:ring-0;
 }
 
-/* Hide scrollbar for Chrome, Safari, Edge, Firefox */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

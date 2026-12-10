@@ -27,17 +27,15 @@ export default function VideoHighlight() {
     moved: false,
   });
 
-  // Cuộn sang trái/phải theo đúng một thẻ video
   const scrollBy = (dir: "left" | "right") => {
     const el = scrollRef.current;
     if (!el) return;
     const card = el.querySelector<HTMLElement>("[data-video-card]");
-    const gap = 24; // tương ứng gap-6 (1.5rem)
+    const gap = 24; 
     const amount = card ? card.offsetWidth + gap : el.clientWidth * 0.8;
     el.scrollBy({ left: dir === "left" ? -amount : amount, behavior: "smooth" });
   };
 
-  // Kéo chuột để cuộn (chỉ áp dụng cho chuột; cảm ứng dùng cuộn ngang tự nhiên)
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     const el = scrollRef.current;
     if (!el || e.pointerType !== "mouse" || e.button !== 0) return;
@@ -67,13 +65,11 @@ export default function VideoHighlight() {
     if (el?.hasPointerCapture(e.pointerId)) {
       el.releasePointerCapture(e.pointerId);
     }
-    // Đặt lại cờ "đã kéo" sau khi sự kiện click (nếu có) đã xử lý
     setTimeout(() => {
       dragRef.current.moved = false;
     }, 0);
   };
 
-  // Chặn click mở modal khi người dùng vừa kéo (kéo xong thì không phát video)
   const handleClickCapture = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (dragRef.current.moved) {
       e.preventDefault();
@@ -82,7 +78,6 @@ export default function VideoHighlight() {
     }
   };
 
-  // Đóng modal khi nhấn phím Escape
   useEffect(() => {
     if (!activeVideoId) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -92,7 +87,6 @@ export default function VideoHighlight() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [activeVideoId]);
 
-  // Khoá cuộn trang khi modal đang mở
   useEffect(() => {
     document.body.style.overflow = activeVideoId ? "hidden" : "";
     return () => {
@@ -100,7 +94,6 @@ export default function VideoHighlight() {
     };
   }, [activeVideoId]);
 
-  // Lấy tiêu đề video từ YouTube (oEmbed) — không cần API key
   useEffect(() => {
     let cancelled = false;
     const uniqueIds = Array.from(new Set(videos.map((v) => v.id)));
@@ -118,7 +111,6 @@ export default function VideoHighlight() {
           setTitles((prev) => ({ ...prev, [id]: data.title }));
         }
       } catch {
-        // bỏ qua nếu không lấy được, giữ tiêu đề fallback
       }
     });
 
@@ -140,7 +132,6 @@ export default function VideoHighlight() {
             </p>
           </div>
 
-          {/* Nút điều hướng trái/phải */}
           <div className="flex gap-2">
             <button
               type="button"
@@ -198,10 +189,8 @@ export default function VideoHighlight() {
                     }}
                   />
 
-                  {/* Lớp phủ tối khi hover */}
                   <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/30" />
 
-                  {/* Nút Play kính mờ */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-black">
                       <Play className="h-6 w-6 fill-current" />
@@ -218,7 +207,6 @@ export default function VideoHighlight() {
         </div>
       </div>
 
-      {/* Modal Lightbox */}
       {activeVideoId && (
         <div
           className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"

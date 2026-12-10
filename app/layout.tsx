@@ -12,7 +12,6 @@ function getMetadataBase(): URL {
   try {
     return new URL(siteConfig.url);
   } catch {
-    // Tránh crash toàn bộ site khi NEXT_PUBLIC_SITE_URL bị cấu hình sai
     return new URL("https://example.com");
   }
 }

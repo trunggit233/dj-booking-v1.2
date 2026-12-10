@@ -47,7 +47,6 @@ export function eventStatus(e: ScheduleEvent): string {
   return isPastDate(e.date) ? "Đã diễn" : e.status;
 }
 
-// Lấy ID từ link Google Sheet (hỗ trợ link đầy đủ hoặc chỉ mỗi ID)
 function extractSheetId(value: string): string | null {
   const v = value.trim();
   const match = v.match(/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);

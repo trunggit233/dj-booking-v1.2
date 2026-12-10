@@ -33,7 +33,6 @@ export default function BookingForm({
   defaultService,
   onSuccess,
 }: BookingFormProps) {
-  // Lấy ngày hôm nay theo chuẩn YYYY-MM-DD làm giá trị tối thiểu cho input date
   const todayStr = new Date().toISOString().split("T")[0];
 
   const initialForm: BookingFormData = {
@@ -56,7 +55,6 @@ export default function BookingForm({
   } | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  // Xóa lỗi của field khi người dùng nhập dữ liệu
   const handleChange = (
     field: keyof BookingFormData,
     value: string
@@ -72,7 +70,6 @@ export default function BookingForm({
     if (serverError) setServerError(null);
   };
 
-  // Client-side quick check
   const validateClient = (): boolean => {
     const errs: BookingFormErrors = {};
     if (!formData.name.trim()) {
@@ -146,7 +143,6 @@ export default function BookingForm({
     setServerError(null);
   };
 
-  // Màn hình thông báo gửi thành công
   if (submittedData) {
     return (
       <div className={`rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 sm:p-10 text-center ${className}`}>
@@ -218,7 +214,6 @@ export default function BookingForm({
       )}
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-6">
-        {/* Honeypot field - ẩn hoàn toàn với người dùng thật, bẫy bot spam */}
         <input
           type="text"
           name="_gotcha"
@@ -230,7 +225,6 @@ export default function BookingForm({
           className="hidden"
         />
 
-        {/* 1. Họ và tên & Số điện thoại */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label className="block text-xs font-semibold text-ink-muted">
@@ -283,7 +277,6 @@ export default function BookingForm({
           </div>
         </div>
 
-        {/* 2. Email & Dịch vụ */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label className="block text-xs font-semibold text-ink-muted">
@@ -336,7 +329,6 @@ export default function BookingForm({
           </div>
         </div>
 
-        {/* 3. Ngày hẹn & Khung giờ mong muốn */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label className="block text-xs font-semibold text-ink-muted">
@@ -389,7 +381,6 @@ export default function BookingForm({
           </div>
         </div>
 
-        {/* 4. Ghi chú yêu cầu */}
         <div>
           <label className="block text-xs font-semibold text-ink-muted">
             Ghi chú
@@ -408,7 +399,6 @@ export default function BookingForm({
           )}
         </div>
 
-        {/* Nút gửi form */}
         <button
           type="submit"
           disabled={isSubmitting}

@@ -19,14 +19,14 @@ function formatVND(n: number): string {
   return `${n.toLocaleString("vi-VN")}đ`;
 }
 
-// "DD/MM/YYYY" (từ Lịch trình) -> "YYYY-MM-DD" cho input date
+// "DD/MM/YYYY" -> "YYYY-MM-DD" 
 function normalizeDateForInput(s: string): string {
   const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
   if (m) return `${m[3]}-${m[2]}-${m[1]}`;
   return s;
 }
 
-// "YYYY-MM-DD" -> "DD/MM/YYYY" để hiển thị
+// "YYYY-MM-DD" -> "DD/MM/YYYY"
 function toDisplayDate(s: string): string {
   const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (m) return `${m[3]}/${m[2]}/${m[1]}`;
@@ -84,7 +84,6 @@ export default function ContactSection() {
     };
     window.addEventListener("booking:prefill", onPrefill);
     return () => window.removeEventListener("booking:prefill", onPrefill);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const selectedServices = [
@@ -172,7 +171,6 @@ export default function ContactSection() {
         return;
       }
 
-      // Map lỗi trả về từ server vào đúng field của form
       const mapped: Record<string, string> = {};
       if (data.errors?.name) mapped.name = data.errors.name;
       if (data.errors?.phone) mapped.phone = data.errors.phone;
@@ -193,7 +191,6 @@ export default function ContactSection() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      /* ignore */
     }
     window.open(`https://zalo.me/${siteConfig.phone.replace(/\s+/g, "")}`, "_blank");
   };
@@ -268,7 +265,6 @@ export default function ContactSection() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Chọn dịch vụ */}
             <div className="space-y-3">
             <button
               type="button"
@@ -331,7 +327,6 @@ export default function ContactSection() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Honeypot chống spam — bot sẽ điền, người thật không thấy */}
             <input
               type="text"
               name="_gotcha"

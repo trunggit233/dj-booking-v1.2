@@ -6,7 +6,6 @@ import { siteConfig } from "@/config/site";
 export default function HeroSection() {
   return (
     <section className="relative flex min-h-screen items-center overflow-hidden">
-      {/* Video nền */}
       <video
         className="absolute inset-0 h-full w-full object-cover"
         src="/video/bg.mp4"
@@ -19,7 +18,6 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      {/* Lớp phủ tối giúp chữ nổi rõ trên video */}
       <div className="absolute inset-0 bg-black/10" aria-hidden="true" />
       <div
         className="absolute inset-0 bg-gradient-to-r from-page/80 via-page/30 to-transparent"
@@ -30,7 +28,6 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      {/* Nội dung tiêu đề nằm trên video */}
       <div className="container relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
@@ -75,7 +72,6 @@ export default function HeroSection() {
           </div>
           </div>
 
-          {/* Ảnh DJ */}
           <div
             data-aos="fade-up"
             data-aos-delay="200"
