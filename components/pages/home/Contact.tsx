@@ -256,19 +256,20 @@ export default function ContactSection() {
 
   return (
     <section ref={sectionRef} id="contact" className="py-16 sm:py-20">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Đặt lịch giữ chỗ ngay
-          </h2>
-          <p className="mt-3 text-sm text-ink-muted">
-            Chọn dịch vụ và điền thông tin — DJ TUZEN sẽ liên hệ xác nhận trong thời gian sớm nhất.
-          </p>
-        </div>
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:p-10">
+          <div className="max-w-2xl">
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Đặt lịch giữ chỗ ngay
+            </h2>
+            <p className="mt-2 text-sm text-ink-muted">
+              Chọn dịch vụ và điền thông tin — DJ TUZEN sẽ liên hệ xác nhận trong thời gian sớm nhất.
+            </p>
+          </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {/* Chọn dịch vụ */}
-          <div className="space-y-4">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {/* Chọn dịch vụ */}
+            <div className="space-y-3">
             <button
               type="button"
               onClick={() => setBooking(!booking)}
@@ -329,7 +330,7 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             {/* Honeypot chống spam — bot sẽ điền, người thật không thấy */}
             <input
               type="text"
@@ -432,6 +433,7 @@ export default function ContactSection() {
               )}
             </button>
           </form>
+          </div>
         </div>
       </div>
     </section>
