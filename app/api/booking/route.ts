@@ -47,6 +47,7 @@ function validateBookingPayload(data: Partial<BookingFormData>): {
   const rawPhone = (data.phone || "").replace(/[\s.-]/g, "");
   const email = (data.email || "").trim().toLowerCase();
   const service = (data.service || "").trim();
+  const eventType = (data.eventType || "").trim();
   const date = (data.date || "").trim();
   const timeSlot = (data.timeSlot || "").trim();
   const notes = (data.notes || "").trim();
@@ -79,7 +80,12 @@ function validateBookingPayload(data: Partial<BookingFormData>): {
     errors.service = "Vui lòng chọn dịch vụ bạn quan tâm.";
   }
 
-  // 5. Kiểm tra Ngày hẹn
+  // 5. Kiểm tra Loại sự kiện
+  if (!eventType) {
+    errors.eventType = "Vui lòng chọn loại sự kiện.";
+  }
+
+  // 6. Kiểm tra Ngày hẹn
   if (!date) {
     errors.date = "Vui lòng chọn ngày bạn muốn tư vấn.";
   } else {
@@ -94,12 +100,12 @@ function validateBookingPayload(data: Partial<BookingFormData>): {
     }
   }
 
-  // 6. Kiểm tra Khung giờ
+  // 7. Kiểm tra Khung giờ
   if (!timeSlot) {
     errors.timeSlot = "Vui lòng chọn khung giờ hẹn mong muốn.";
   }
 
-  // 7. Ghi chú tối đa 1000 ký tự
+  // 8. Ghi chú tối đa 1000 ký tự
   if (notes.length > 1000) {
     errors.notes = "Nội dung ghi chú không được dài quá 1000 ký tự.";
   }
@@ -109,6 +115,7 @@ function validateBookingPayload(data: Partial<BookingFormData>): {
     phone: rawPhone,
     email,
     service,
+    eventType,
     date,
     timeSlot,
     notes,
@@ -133,6 +140,7 @@ async function sendTelegramNotification(bookingId: string, data: BookingFormData
 📞 *SĐT / Zalo:* [${data.phone}](tel:${data.phone})
 📧 *Email:* ${data.email || "Không có"}
 💼 *Dịch vụ:* ${data.service}
+🎉 *Loại sự kiện:* ${data.eventType}
 📅 *Ngày hẹn:* ${data.date}
 ⏰ *Khung giờ:* ${data.timeSlot}
 📝 *Ghi chú:* ${data.notes || "Không có"}
@@ -250,6 +258,7 @@ export async function POST(request: Request) {
     console.log(`- Số điện thoại: ${sanitized.phone}`);
     console.log(`- Email: ${sanitized.email || "Không cung cấp"}`);
     console.log(`- Dịch vụ quan tâm: ${sanitized.service}`);
+    console.log(`- Loại sự kiện: ${sanitized.eventType}`);
     console.log(`- Ngày hẹn mong muốn: ${sanitized.date}`);
     console.log(`- Khung giờ: ${sanitized.timeSlot}`);
     console.log(`- Ghi chú: ${sanitized.notes || "Không có"}`);

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Calendar, Check, Gift, Loader2, Send } from "lucide-react";
+import { Calendar, Check, Gift, Loader2, PartyPopper, Send } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import type { BookingResponse } from "@/types";
+import { BOOKING_EVENT_TYPES, type BookingResponse } from "@/types";
 
 type ServiceKey = "booking" | "smoke" | "dj";
 
@@ -38,6 +38,7 @@ export default function ContactSection() {
   const [phone, setPhone] = useState("");
   const [date, setDate] = useState("");
   const [session, setSession] = useState("Tối");
+  const [eventType, setEventType] = useState<string>(BOOKING_EVENT_TYPES[0]);
   const [notes, setNotes] = useState("");
   const [booking, setBooking] = useState(false);
   const [smoke, setSmoke] = useState(false);
@@ -118,6 +119,7 @@ export default function ContactSection() {
       `- SĐT: ${phone.trim()}`,
       `- Ngày: ${toDisplayDate(date)}`,
       `- Buổi: ${session}`,
+      `- Loại sự kiện: ${eventType}`,
     ];
     if (selectedServices.length) lines.push(`- Dịch vụ: ${selectedServices.join(", ")}`);
     if (notes.trim()) lines.push(`- Ghi chú: ${notes.trim()}`);
@@ -129,6 +131,7 @@ export default function ContactSection() {
     setPhone("");
     setDate("");
     setSession("Tối");
+    setEventType(BOOKING_EVENT_TYPES[0]);
     setNotes("");
     setBooking(false);
     setSmoke(false);
@@ -156,6 +159,7 @@ export default function ContactSection() {
           phone: phone.trim(),
           email: "",
           service: selectedServices.join(", "),
+          eventType,
           date,
           timeSlot: session,
           notes: notes.trim(),
@@ -219,6 +223,7 @@ export default function ContactSection() {
               <p className="mt-1">
                 {toDisplayDate(date)} · {session}
               </p>
+              <p className="mt-1">Loại sự kiện: {eventType}</p>
               {selectedServices.length > 0 && (
                 <p className="mt-1">Dịch vụ: {selectedServices.join(", ")}</p>
               )}
@@ -359,6 +364,24 @@ export default function ContactSection() {
                   className="mt-2 w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none"
                 />
                 {errors.phone && <p className="mt-1.5 text-xs text-red-400">{errors.phone}</p>}
+              </div>
+            </div>
+
+            <div>
+              <label className="text-xs font-semibold text-ink-muted">Loại sự kiện *</label>
+              <div className="relative mt-2">
+                <PartyPopper className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-accent" />
+                <select
+                  value={eventType}
+                  onChange={(e) => setEventType(e.target.value)}
+                  className="w-full rounded-xl border border-line bg-surface pl-10 pr-4 py-3 text-sm text-ink focus:border-accent focus:outline-none"
+                >
+                  {BOOKING_EVENT_TYPES.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
